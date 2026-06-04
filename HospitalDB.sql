@@ -40,7 +40,7 @@ fecha_registro date default getdate()
 )
 
 --Crear la Tabla Habitaciones
-create table Habitaciones(
+create table Pacientes.Habitaciones(
 id_habitaciones int primary key identity(1,1),
 numero int unique null,
 tipo varchar (50),
@@ -125,3 +125,27 @@ alter column nombre_paciente varchar(100) not null;
 
 alter table Pacientes.Pacientes 
 alter column direccion varchar(150);
+
+alter table Medicos.Medicos
+add experiencia int constraint chk_experiencia check (experiencia >= 0);
+
+alter table Medicos.Medicos
+add turno varchar(20);
+
+alter table Medicos.Medicos
+add observaciones varchar(200);
+
+alter table Medicos.Medicos
+drop column observaciones;
+
+alter table Administracion.Citas
+add estado varchar(20) constraint chk_estado_cita check (estado in ('pendiente','confirmada','cancelada'));
+
+alter table Administracion.Citas
+add costo_consulta decimal(10,2);
+
+alter table Administracion.Citas
+alter column costo_consulta money;
+
+alter table Pacientes.Habitaciones
+add disponibilidad bit constraint df_disponibilidad default 1;
