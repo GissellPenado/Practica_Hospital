@@ -103,3 +103,25 @@ fecha_fin date,
 foreign key (id_paciente) references Pacientes.Pacientes(id_paciente),
 foreign key (id_medicamento) references Administracion.Medicamentos(id_medicamento)
 )
+
+--MODIFICACION DE ESTRUCTURAS (ALTER)
+alter table Pacientes.Pacientes
+add telefono varchar(20);
+
+alter table Pacientes.Pacientes
+add direccion varchar(100);
+
+alter table Pacientes.Pacientes
+add genero char(1) constraint chk_genero check (genero in ('m','f'));
+
+alter table Pacientes.Pacientes
+add tipo_sangre varchar(5);
+
+alter table Pacientes.Pacientes
+add fecha_nacimiento date;
+
+alter table Pacientes.Pacientes
+alter column nombre_paciente varchar(100) not null;
+
+alter table Pacientes.Pacientes 
+alter column direccion varchar(150);
