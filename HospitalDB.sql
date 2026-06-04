@@ -31,22 +31,22 @@ go
 
 --Crear la tabla Pacientes
 create table Pacientes.Pacientes (
-id_paciente int primary key identity(1,1),
-nombre_paciente varchar(50) not null,
+id_paciente int constraint pk_paciente primary key identity(1,1),
+nombre_paciente varchar(50) constraint nn_nombre_paciente not null,
 apellido varchar(50),
-edad int check (edad >= 0),
-correo varchar(100) unique,
-fecha_registro date default getdate()
+edad int constraint chk_edad_paciente check (edad >= 0),
+correo varchar(100) constraint uq_correo_paciente unique,
+fecha_registro date constraint df_fecha_registro default getdate()
 )
 
 --Crear la Tabla Habitaciones
 create table Pacientes.Habitaciones(
-id_habitaciones int primary key identity(1,1),
-numero int unique null,
+id_habitaciones int constraint pk_habitacion primary key identity(1,1),
+numero int constraint uq_numero_habitacion unique null,
 tipo varchar (50),
-estado varchar(20) check (estado in ('Disponible', 'Ocupada')),
+estado varchar(20) constraint chk_estado_habitacion check (estado in ('Disponible', 'Ocupada')),
 id_paciente int,
-foreign key (id_paciente) references Pacientes.Pacientes(id_paciente)
+constraint fk_habitacion_paciente foreign key (id_paciente) references Pacientes.Pacientes(id_paciente)
 )
 
 
@@ -54,19 +54,19 @@ foreign key (id_paciente) references Pacientes.Pacientes(id_paciente)
 
 --Crear la Tabla Especialidades
 create table Medicos.Especialidades (
-id_especialidad int primary key identity(1,1),
-nombre_especialidad varchar(50) unique not null
+id_especialidad int constraint pk_especialidad primary key identity(1,1),
+nombre_especialidad varchar(50) constraint uq_nombre_especialidad unique not null
 )
 
 --Crear Tabla Medicos 
 Create table Medicos.Medicos(
-id_medico int primary key identity(1,1),
-nombre varchar(50) not null,
+id_medico int constraint pk_medico primary key identity(1,1),
+nombre varchar(50) constraint nn_nombre_medico not null,
 apellido varchar(50),
-correo varchar(100) unique,
-salario decimal (10,2) check (salario > 0),
+correo varchar(100) constraint uq_correo_medico unique,
+salario decimal (10,2) constraint chk_salario_medico check (salario > 0),
 id_especialidad int,
-foreign key (id_especialidad) references Medicos.Especialidades(id_especialidad)
+constraint fk_medico_especialidad foreign key (id_especialidad) references Medicos.Especialidades(id_especialidad)
 )
 
 
@@ -74,34 +74,34 @@ foreign key (id_especialidad) references Medicos.Especialidades(id_especialidad)
 
 --Crear la Tabla Citas
 create table Administracion.Citas (
-id_cita int primary key identity(1,1),
+id_cita int constraint pk_cita primary key identity(1,1),
 id_paciente int,
 id_medico int,
 fecha date not null,
 hora time not null,
 motivo varchar(200),
-foreign key (id_paciente) references Pacientes.Pacientes(id_paciente),
-foreign key (id_medico) references Medicos.Medicos (id_medico)
+constraint fk_cita_paciente foreign key (id_paciente) references Pacientes.Pacientes(id_paciente),
+constraint fk_cita_medico foreign key (id_medico) references Medicos.Medicos (id_medico)
 )
 
 --Crear la tabla Medicamentos
 create table Administracion.Medicamentos(
-id_medicamento int primary key identity(1,1),
-nombre varchar (50) not null,
+id_medicamento int constraint pk_medicamento primary key identity(1,1),
+nombre varchar (50) constraint uq_nombre_medicamento unique not null,
 descripcion varchar(200),
-stock int check (stock >=0)
+stock int constraint chk_stock_medicamento check (stock >=0)
 )
 
 --Crear la tabla Tratamientos
 create table Administracion.Tratamientos (
-id_tratamiento int primary key identity (1,1),
+id_tratamiento int constraint pk_tratamiento primary key identity (1,1),
 id_paciente int,
 id_medicamento int,
 descripcion varchar (200),
 fecha_inicio date,
 fecha_fin date,
-foreign key (id_paciente) references Pacientes.Pacientes(id_paciente),
-foreign key (id_medicamento) references Administracion.Medicamentos(id_medicamento)
+constraint fk_tratamiento_paciente foreign key (id_paciente) references Pacientes.Pacientes(id_paciente),
+constraint fk_tratamiento_medicamento foreign key (id_medicamento) references Administracion.Medicamentos(id_medicamento)
 )
 
 --MODIFICACION DE ESTRUCTURAS (ALTER)
@@ -149,3 +149,5 @@ alter column costo_consulta money;
 
 alter table Pacientes.Habitaciones
 add disponibilidad bit constraint df_disponibilidad default 1;
+
+
